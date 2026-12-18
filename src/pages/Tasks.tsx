@@ -1,0 +1,156 @@
+import { useState, useEffect } from "react";
+import type { Task } from "../types/Task";
+import { getTasks } from "../services/taskService";
+import TaskCard from "../components/TaskCard";
+import TaskForm from "../components/TaskForm";
+import { useTaskStore } from "../store/taskStore";
+
+function Tasks() {
+    const tasks = useTaskStore((state) => state.tasks);
+    const setTasks = useTaskStore((state) => state.setTasks);
+    const loaded = useTaskStore((state) => state.loaded);
+
+    const [loading, setLoading] = useState(!loaded);
+    const [error, setError] = useState("");
+    const [editingTask, setEditingTask] = useState<Task | null>(null);
+    const [search, setSearch] = useState("");
+    const [status, setStatus] = useState("All");
+
+    // Load JSON data if tasks have not been saved
+    useEffect(() => {
+        if (!loaded) {
+            getTasks()
+                .then((data) => {
+                    setTasks(data);
+                    setLoading(false);
+                })
+                .catch(() => {
+                    setError("Unable to load tasks.");
+                    setLoading(false);
+                });
+        }
+    }, [loaded, setTasks]);
+
+    // Add or update a task
+    function saveTask(newTask: Task) {
+        if (editingTask) {
+            setTasks(tasks.map((task) =>
+                task.id === newTask.id ? newTask : task
+            ));
+            setEditingTask(null);
+        } else {
+            setTasks([...tasks, newTask]);
+        }
+    }
+
+    // Delete a task
+    function deleteTask(id: number) {
+        if (window.confirm("Are you sure you want to delete this task?")) {
+            setTasks(tasks.filter((task) => task.id !== id));
+
+            if (editingTask?.id === id) {
+                setEditingTask(null);
+            }
+        }
+    }
+
+    // Change completion status
+    function toggleTask(id: number) {
+        setTasks(tasks.map((task) => {
+            if (task.id === id) {
+                return { ...task, completed: !task.completed };
+            }
+            return task;
+        }));
+
+        if (editingTask?.id === id) {
+            setEditingTask({
+                ...editingTask,
+                completed: !editingTask.completed
+            });
+        }
+    }
+
+    // Select a task to edit
+    function editTask(task: Task) {
+        setEditingTask(task);
+        window.scrollTo(0, 0);
+    }
+
+    // Search and filter tasks
+    const filteredTasks = tasks.filter((task) => {
+        const matchesSearch = task.title.toLowerCase()
+            .includes(search.toLowerCase());
+
+        if (status === "Completed") {
+            return matchesSearch && task.completed;
+        }
+
+        if (status === "Pending") {
+            return matchesSearch && !task.completed;
+        }
+
+        return matchesSearch;
+    });
+
+    return (
+        <main>
+            <h1>My Tasks</h1>
+
+            {loading && <p>Loading tasks...</p>}
+            {error && <p role="alert">{error}</p>}
+
+            {!loading && !error && (
+                <TaskForm
+                    key={editingTask ? editingTask.id : "new"}
+                    onAdd={saveTask}
+                    editingTask={editingTask || undefined}
+                />
+            )}
+
+            {editingTask && (
+                <button onClick={() => setEditingTask(null)}>
+                    Cancel Edit
+                </button>
+            )}
+
+            <div className="filters">
+                <label htmlFor="search">Search Tasks</label>
+                <input
+                    id="search"
+                    type="text"
+                    placeholder="Search tasks..."
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
+                />
+
+                <label htmlFor="status">Filter by Status</label>
+                <select
+                    id="status"
+                    value={status}
+                    onChange={(event) => setStatus(event.target.value)}
+                >
+                    <option value="All">All Tasks</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Pending">Pending</option>
+                </select>
+            </div>
+
+            {!loading && !error && filteredTasks.length === 0 && (
+                <p>No tasks found.</p>
+            )}
+
+            {filteredTasks.map((task) => (
+                <TaskCard
+                    key={task.id}
+                    task={task}
+                    onDelete={deleteTask}
+                    onToggle={toggleTask}
+                    onEdit={editTask}
+                />
+            ))}
+        </main>
+    );
+}
+
+export default Tasks;

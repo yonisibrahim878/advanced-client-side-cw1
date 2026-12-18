@@ -1,0 +1,129 @@
+/* Navigation */
+nav {
+    background-color: #1e3a8a;
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav h2 {
+    margin: 0;
+    margin-right: auto;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Main page */
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 25px;
+}
+
+/* Forms */
+form {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    border: 1px solid #ddd;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Buttons */
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+    margin-right: 8px;
+}
+
+button:hover {
+    background-color: #1e40af;
+}
+
+/* Task cards */
+.task-card {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.task-card h2 {
+    margin-top: 0;
+}
+
+.task-card p {
+    margin: 8px 0;
+}
+
+.task-card button:last-child {
+    background-color: #dc2626;
+}
+
+/* Search and filters */
+.filters {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    border: 1px solid #ddd;
+}
+
+/* Error messages */
+[role="alert"] {
+    color: #dc2626;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav h2 {
+        margin-right: 0;
+    }
+
+    main {
+        margin: 10px auto;
+        padding: 15px;
+    }
+
+    .task-card button {
+        width: 100%;
+    }
+}
