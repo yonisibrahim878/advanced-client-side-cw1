@@ -14,8 +14,13 @@ function Login() {
     function handleLogin(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        if (username === "student" && password === "password123") {
-            login(username);
+        if (username.trim() === "" || password.trim() === "") {
+            setError("Please enter your username and password.");
+            return;
+        }
+
+        if (username.trim() === "student" && password === "password123") {
+            login(username.trim());
             navigate("/tasks");
         } else {
             setError("Incorrect username or password.");
@@ -31,16 +36,24 @@ function Login() {
                 <input
                     id="username"
                     type="text"
+                    autoComplete="username"
                     value={username}
-                    onChange={(event) => setUsername(event.target.value)}
+                    onChange={(event) => {
+                        setUsername(event.target.value);
+                        setError("");
+                    }}
                 />
 
                 <label htmlFor="password">Password</label>
                 <input
                     id="password"
                     type="password"
+                    autoComplete="current-password"
                     value={password}
-                    onChange={(event) => setPassword(event.target.value)}
+                    onChange={(event) => {
+                        setPassword(event.target.value);
+                        setError("");
+                    }}
                 />
 
                 {error && <p role="alert">{error}</p>}
