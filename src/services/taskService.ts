@@ -10,3 +10,4 @@ export async function getTasks(): Promise<Task[]> {
     }
 
     return response.json();
+}
