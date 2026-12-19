@@ -8,9 +8,9 @@ function Navbar() {
     const navigate = useNavigate();
 
     function handleLogout() {
-        logout();
-        navigate("/login");
-    }
+    logout();
+    navigate("/login", { replace: true });
+}
 
     return (
         <nav>
