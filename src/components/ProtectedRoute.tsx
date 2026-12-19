@@ -8,8 +8,9 @@ interface ProtectedRouteProps {
 
 function ProtectedRoute({ children }: ProtectedRouteProps) {
     const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
+    const token = useAuthStore((state) => state.token);
 
-    if (!isLoggedIn) {
+    if (!isLoggedIn || !token) {
         return <Navigate to="/login" replace />;
     }
 
