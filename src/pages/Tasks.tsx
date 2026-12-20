@@ -109,10 +109,13 @@ function Tasks() {
             )}
 
             {editingTask && (
-                <button onClick={() => setEditingTask(null)}>
-                    Cancel Edit
-                </button>
-            )}
+    <div>
+        <p>Currently editing: {editingTask.title}</p>
+        <button onClick={() => setEditingTask(null)}>
+            Cancel Edit
+        </button>
+    </div>
+)}
 
             <div className="filters">
                 <label htmlFor="search">Search Tasks</label>
