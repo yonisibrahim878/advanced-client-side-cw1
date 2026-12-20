@@ -79,8 +79,12 @@ function Tasks() {
 
     // Search and filter tasks
     const filteredTasks = tasks.filter((task) => {
-        const matchesSearch = task.title.toLowerCase()
-            .includes(search.toLowerCase());
+        const searchTerm = search.trim().toLowerCase();
+
+const matchesSearch =
+    task.title.toLowerCase().includes(searchTerm) ||
+    task.category.toLowerCase().includes(searchTerm) ||
+    task.priority.toLowerCase().includes(searchTerm);
 
         if (status === "Completed") {
             return matchesSearch && task.completed;
