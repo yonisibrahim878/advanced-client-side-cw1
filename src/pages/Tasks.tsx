@@ -9,6 +9,9 @@ function Tasks() {
     const tasks = useTaskStore((state) => state.tasks);
     const setTasks = useTaskStore((state) => state.setTasks);
     const loaded = useTaskStore((state) => state.loaded);
+    const totalTasks = tasks.length;
+    const completedTasks = tasks.filter((task) => task.completed).length;
+    const pendingTasks = totalTasks - completedTasks;
 
     const [loading, setLoading] = useState(!loaded);
     const [error, setError] = useState("");
@@ -104,6 +107,11 @@ function Tasks() {
     return (
         <main>
             <h1>My Tasks</h1>
+            <div className="task-summary">
+                <p>Total Tasks: {totalTasks}</p>
+                <p>Completed: {completedTasks}</p>
+                <p>Pending: {pendingTasks}</p>
+            </div>
 
             {loading && <p>Loading tasks...</p>}
             {error && <p role="alert">{error}</p>}
