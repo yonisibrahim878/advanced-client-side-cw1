@@ -50,7 +50,8 @@ label {
     font-weight: bold;
 }
 
-input, select {
+input,
+select {
     width: 100%;
     padding: 10px;
     border: 1px solid #ccc;
@@ -112,6 +113,7 @@ button:hover {
     nav {
         flex-direction: column;
         gap: 15px;
+        padding: 15px;
     }
 
     nav h2 {
@@ -123,7 +125,23 @@ button:hover {
         padding: 15px;
     }
 
-    .task-card button {
+    form,
+    .filters,
+    .task-card {
+        padding: 15px;
+    }
+
+    input,
+    select {
+        box-sizing: border-box;
+    }
+
+    .task-card h2 {
+        overflow-wrap: break-word;
+    }
+
+    button {
         width: 100%;
+        margin-right: 0;
     }
 }
