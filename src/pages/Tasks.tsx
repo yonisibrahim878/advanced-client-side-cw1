@@ -167,7 +167,11 @@ function Tasks() {
             </div>
 
             {!loading && !error && filteredTasks.length === 0 && (
-                <p>No tasks found.</p>
+                <p>
+                    {tasks.length === 0
+                        ? "You have no tasks. Add a task to get started."
+                        : "No tasks match your search or filters."}
+                </p>
             )}
 
             {filteredTasks.map((task) => (
