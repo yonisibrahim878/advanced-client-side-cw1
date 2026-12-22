@@ -127,6 +127,20 @@ button:hover {
     margin: 0;
 }
 
+/* Keyboard accessibility */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+nav a:focus-visible,
+nav button:focus-visible {
+    outline-color: white;
+}
+
 /* Mobile layout */
 @media (max-width: 600px) {
     nav {
