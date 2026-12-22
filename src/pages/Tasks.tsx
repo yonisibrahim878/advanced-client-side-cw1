@@ -15,6 +15,7 @@ function Tasks() {
     const [editingTask, setEditingTask] = useState<Task | null>(null);
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("All");
+    const [category, setCategory] = useState("All");
 
     // Load JSON data if tasks have not been saved
     useEffect(() => {
@@ -81,11 +82,14 @@ function Tasks() {
     const filteredTasks = tasks.filter((task) => {
         const searchTerm = search.trim().toLowerCase();
 
-const matchesSearch =
-    task.title.toLowerCase().includes(searchTerm) ||
-    task.category.toLowerCase().includes(searchTerm) ||
-    task.priority.toLowerCase().includes(searchTerm);
+        const matchesSearch =
+            task.title.toLowerCase().includes(searchTerm) ||
+            task.category.toLowerCase().includes(searchTerm) ||
+            task.priority.toLowerCase().includes(searchTerm);
 
+        if (category !== "All" && task.category !== category) {
+            return false;
+        }
         if (status === "Completed") {
             return matchesSearch && task.completed;
         }
@@ -113,13 +117,13 @@ const matchesSearch =
             )}
 
             {editingTask && (
-    <div>
-        <p>Currently editing: {editingTask.title}</p>
-        <button onClick={() => setEditingTask(null)}>
-            Cancel Edit
-        </button>
-    </div>
-)}
+                <div>
+                    <p>Currently editing: {editingTask.title}</p>
+                    <button onClick={() => setEditingTask(null)}>
+                        Cancel Edit
+                    </button>
+                </div>
+            )}
 
             <div className="filters">
                 <label htmlFor="search">Search Tasks</label>
@@ -140,6 +144,17 @@ const matchesSearch =
                     <option value="All">All Tasks</option>
                     <option value="Completed">Completed</option>
                     <option value="Pending">Pending</option>
+                </select>
+                <label htmlFor="categoryFilter">Filter by Category</label>
+                <select
+                    id="categoryFilter"
+                    value={category}
+                    onChange={(event) => setCategory(event.target.value)}
+                >
+                    <option value="All">All Categories</option>
+                    <option value="University">University</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Fitness">Fitness</option>
                 </select>
             </div>
 
