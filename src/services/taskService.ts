@@ -9,5 +9,11 @@ export async function getTasks(): Promise<Task[]> {
         throw new Error("Failed to load tasks");
     }
 
-    return response.json();
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+        throw new Error("Invalid task data");
+    }
+
+    return data;
 }
